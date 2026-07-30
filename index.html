@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodolfos Run — Inscrições</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde: #163821;
+    --verde-claro: #2C5A3B;
+    --lima: #C7E86C;
+    --creme: #F7F6EF;
+    --texto: #17201A;
+    --linha: #DAD6C6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--creme);
+    color:var(--texto);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  header{
+    background:var(--verde);
+    color:var(--creme);
+    padding:64px 20px 90px;
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+  }
+  header .rota{
+    position:absolute;
+    bottom:0; left:0; width:100%;
+    height:60px;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--lima);
+    font-weight:600;
+  }
+  h1{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(48px, 10vw, 96px);
+    letter-spacing:2px;
+    margin:8px 0 4px;
+    line-height:0.95;
+  }
+  .subtitulo{
+    font-size:17px;
+    opacity:0.85;
+    margin:0;
+  }
+  main{
+    max-width:640px;
+    margin:-50px auto 0;
+    padding:0 20px 80px;
+  }
+  .cartao{
+    background:#fff;
+    border:1px solid var(--linha);
+    border-radius:14px;
+    padding:32px 28px;
+    margin-bottom:28px;
+    box-shadow:0 12px 30px -18px rgba(22,56,33,0.35);
+  }
+  .info-corrida{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    text-align:center;
+  }
+  .info-corrida div span{
+    display:block;
+  }
+  .info-corrida .rotulo{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--verde-claro);
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .info-corrida .valor{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:24px;
+    letter-spacing:0.5px;
+  }
+  h2{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:28px;
+    letter-spacing:1px;
+    color:var(--verde);
+    margin:0 0 20px;
+  }
+  label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    margin:16px 0 6px;
+    color:#3a4a3f;
+  }
+  label.primeiro{margin-top:0;}
+  input, select, textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--linha);
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    background:#FCFBF7;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:2px solid var(--verde-claro);
+    outline-offset:1px;
+  }
+  .linha-dupla{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .distancia-fixa{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--verde);
+    color:var(--lima);
+    padding:14px 18px;
+    border-radius:8px;
+    font-weight:700;
+    margin-top:4px;
+  }
+  .checkbox-linha{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin-top:20px;
+  }
+  .checkbox-linha input{width:auto; margin-top:3px;}
+  .checkbox-linha label{margin:0; font-size:13px; font-weight:500;}
+  button{
+    width:100%;
+    margin-top:26px;
+    padding:16px;
+    background:var(--verde);
+    color:var(--lima);
+    border:none;
+    border-radius:8px;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:20px;
+    letter-spacing:1.5px;
+    cursor:pointer;
+    transition:background 0.15s ease;
+  }
+  button:hover{background:var(--verde-claro);}
+  button:disabled{opacity:0.6; cursor:wait;}
+  .regulamento{
+    font-size:13.5px;
+    color:#4b564e;
+  }
+  .regulamento h3{
+    font-size:14px;
+    color:var(--verde);
+    margin:18px 0 6px;
+  }
+  .regulamento h3:first-child{margin-top:0;}
+  .mensagem-erro{
+    background:#FCEBEA;
+    color:#8A2E27;
+    padding:12px 14px;
+    border-radius:8px;
+    font-size:13.5px;
+    margin-top:16px;
+    display:none;
+  }
+  footer{
+    text-align:center;
+    font-size:12px;
+    color:#7c8579;
+    padding-bottom:40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">São Roque · SP</div>
+  <h1>Rodolfos<br>Run</h1>
+  <p class="subtitulo">01 de agosto de 2026 — Praça São João Novo</p>
+  <svg class="rota" viewBox="0 0 400 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C60,10 100,55 160,30 C220,5 260,50 320,25 C350,12 370,30 400,20 L400,60 L0,60 Z" fill="#F7F6EF"/>
+  </svg>
+</header>
+
+<main>
+
+  <div class="cartao info-corrida">
+    <div>
+      <div class="rotulo">Percurso</div>
+      <div class="valor">5 km</div>
+    </div>
+    <div>
+      <div class="rotulo">Inscrição</div>
+      <div class="valor">R$ 1,00</div>
+    </div>
+    <div>
+      <div class="rotulo">Largada</div>
+      <div class="valor">08h00</div>
+    </div>
+  </div>
+
+  <div class="cartao">
+    <h2>Inscrição</h2>
+    <form id="form-inscricao">
+      <label class="primeiro">Nome completo</label>
+      <input type="text" name="nome" required>
+
+      <div class="linha-dupla">
+        <div>
+          <label>CPF</label>
+          <input type="text" name="cpf" required>
+        </div>
+        <div>
+          <label>Data de nascimento</label>
+          <input type="date" name="nascimento" required>
+        </div>
+      </div>
+
+      <div class="linha-dupla">
+        <div>
+          <label>Sexo</label>
+          <select name="sexo" required>
+            <option value="">Selecione</option>
+            <option value="Feminino">Feminino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div>
+          <label>Telefone</label>
+          <input type="tel" name="telefone" required>
+        </div>
+      </div>
+
+      <label>E-mail</label>
+      <input type="email" name="email" required>
+
+      <div class="linha-dupla">
+        <div>
+          <label>Cidade</label>
+          <input type="text" name="cidade" required>
+        </div>
+        <div>
+          <label>Estado</label>
+          <input type="text" name="estado" required maxlength="2" placeholder="SP">
+        </div>
+      </div>
+
+      <label>Distância</label>
+      <div class="distancia-fixa">5 km — R$ 1,00 (teste)</div>
+      <input type="hidden" name="distancia" value="5km">
+
+      <label>Tamanho da camiseta</label>
+      <select name="camiseta" required>
+        <option value="">Selecione</option>
+        <option>PP</option><option>P</option><option>M</option>
+        <option>G</option><option>GG</option><option>XG</option>
+      </select>
+
+      <div class="linha-dupla">
+        <div>
+          <label>Contato de emergência</label>
+          <input type="text" name="contatoEmergencia" required>
+        </div>
+        <div>
+          <label>Telefone de emergência</label>
+          <input type="tel" name="telefoneEmergencia" required>
+        </div>
+      </div>
+
+      <label>Possui alguma restrição médica?</label>
+      <textarea name="restricaoMedica" rows="2" placeholder="Se não possuir, escreva 'Não'"></textarea>
+
+      <div class="checkbox-linha">
+        <input type="checkbox" id="aceite" required>
+        <label for="aceite">Declaro que li e aceito o regulamento da corrida.</label>
+      </div>
+      <input type="hidden" name="aceiteRegulamento" value="Sim">
+      <input type="hidden" name="acao" value="inscricao">
+
+      <button type="submit" id="botao-enviar">Ir para o pagamento</button>
+      <div class="mensagem-erro" id="mensagem-erro"></div>
+    </form>
+  </div>
+
+  <div class="cartao regulamento">
+    <h2>Regulamento (resumo)</h2>
+    <h3>1. Retirada de kit</h3>
+    <p>O kit do atleta (número de peito e camiseta) deve ser retirado no local informado por e-mail, mediante apresentação de documento com foto e do e-mail de confirmação da inscrição.</p>
+    <h3>2. Participação</h3>
+    <p>A prova é aberta a maiores de 16 anos. Menores de 18 anos devem apresentar autorização do responsável legal no momento da retirada do kit.</p>
+    <h3>3. Saúde</h3>
+    <p>Recomenda-se avaliação médica prévia. A organização não se responsabiliza por problemas de saúde decorrentes da prática de atividade física pelos participantes.</p>
+    <h3>4. Cancelamento e reembolso</h3>
+    <p>Inscrições não são reembolsáveis, mas podem ser transferidas para outra pessoa mediante solicitação por e-mail até 5 dias antes do evento.</p>
+    <h3>5. Uso de imagem</h3>
+    <p>Ao se inscrever, o participante autoriza o uso de sua imagem em fotos e vídeos do evento para fins de divulgação.</p>
+  </div>
+
+</main>
+
+<footer>Rodolfos Run · São Roque, SP</footer>
+
+<script>
+  // -----------------------------------------------------------------
+  // COLE AQUI A URL DO SEU APP DA WEB (Apps Script), depois de implantar
+  // -----------------------------------------------------------------
+  const SCRIPT_URL = 'COLE_AQUI_A_URL_DO_APPS_SCRIPT';
+
+  const form = document.getElementById('form-inscricao');
+  const botao = document.getElementById('botao-enviar');
+  const erro = document.getElementById('mensagem-erro');
+
+  form.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    erro.style.display = 'none';
+    botao.disabled = true;
+    botao.textContent = 'Processando...';
+
+    const dados = new FormData(form);
+
+    try {
+      const resposta = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: new URLSearchParams(dados)
+      });
+      const resultado = await resposta.json();
+
+      if (resultado.ok && resultado.linkPagamento) {
+        window.location.href = resultado.linkPagamento;
+      } else {
+        throw new Error('Resposta inesperada do servidor');
+      }
+    } catch (e) {
+      erro.textContent = 'Não foi possível processar sua inscrição agora. Tente novamente em instantes.';
+      erro.style.display = 'block';
+      botao.disabled = false;
+      botao.textContent = 'Ir para o pagamento';
+    }
+  });
+</script>
+
+</body>
+</html>
